@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ye Wang · Computer Vision</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}
+body{margin:0;color:#171a32;font:16px/1.52 "Segoe UI",Arial,sans-serif;--accent:#493ac8;--edge:#dfe2ed}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:none;padding:0}
+nav,main,.intro{width:min(1080px,90%);margin:auto}
+nav,nav div,.person,.actions,.bar,.filters,footer,.end{display:flex;align-items:center}
+nav{height:74px;justify-content:space-between;font-size:15px;font-weight:600}nav div{gap:32px}.brand{display:flex;align-items:center;gap:12px;font-size:19px}
+.brand:before{content:"";width:30px;height:30px;background:repeating-conic-gradient(#4b3ed8 0 12deg,transparent 12deg 24deg);border-radius:50%;mask:radial-gradient(circle,transparent 20%,#000 23%);transition:transform .6s}.brand:hover:before{transform:rotate(110deg)}
+header{position:relative;background:#f5f7ff;isolation:isolate;border-block:1px solid #eaecfa;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.intro{padding:54px 0 52px;pointer-events:none}.intro a,.intro button{pointer-events:auto}
+.person{gap:26px}.person img{width:158px;height:158px;border-radius:50%;outline:2px solid #8376ef;outline-offset:5px;transition:transform .45s}.person img:hover{transform:scale(1.05)}
+em,aside,time,.label{font:600 14px Consolas,monospace;color:var(--accent)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:78px;line-height:1.1}h1 span{color:#6350e0}
+.affil{font-weight:600;margin:28px 0 8px}.bio{max-width:min(555px,54%);line-height:1.65;color:#424965;font-size:18px}
+.actions{margin-top:24px;gap:24px;font-weight:600;font-size:15px}
+.primary{background:#4637c5;color:white;padding:10px 18px;border-radius:6px}.primary:hover{background:#312498;color:white;text-decoration:none}
+#pause{position:absolute;bottom:16px;right:4%;border:1px solid #c6c9e1;background:#fff;color:#483dc5;border-radius:50%;height:35px;width:35px;display:grid;place-items:center;font-size:14px}
+.bar{justify-content:space-between;gap:16px;flex-wrap:wrap;margin:38px 0 16px}
+h2{font-size:38px;line-height:1.2}.bar button,footer a,.end a{font-weight:600;color:var(--accent);font-size:15px}
+ul{margin:0;list-style:none;padding:0}li,article{display:grid;grid-template-columns:185px 1fr;align-items:baseline}
+li{padding:10px 0;color:#454861}time{position:relative;padding-left:27px;color:#525b79}
+time:before{content:"";width:8px;height:8px;background:#5746d1;position:absolute;top:4px;left:4px;transform:rotate(45deg)}
+li:nth-child(even) time:before{background:#09887a}li+li time:after{content:"";height:30px;position:absolute;left:7px;bottom:20px;border-left:1px solid #d4d7ef}
+li a{font-weight:650;color:#202440}ul:not(.expanded) li:nth-child(n+5){display:none}
+.filters{gap:20px;flex-wrap:wrap}.filters button{padding:8px 0;color:#5a6077;border-bottom:2px solid transparent}.filters button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+article{padding:25px 0;border-top:1px solid var(--edge)}aside{color:#453ab6}
+article[data-topic="3D vision"] aside{color:#007769}article[data-topic="Medical imaging"] aside{color:#b83561}
+h3{font-size:20px;line-height:1.4;font-weight:640}
+article p{margin:8px 0 12px;font-size:15px;color:#555f76}b{color:#202443}footer{gap:20px}
+.end{padding:24px 0 44px;justify-content:space-between;border-top:1px solid var(--edge)}
+[hidden]{display:none}i{position:fixed;pointer-events:none;z-index:10;height:3px;width:9px}i:first-of-type{width:28px;height:28px;border:1px solid #5d45df;border-radius:50%}
+@media(max-width:850px){nav div{gap:16px}.intro{padding:42px 0}.person img{width:122px;height:122px}h1{font-size:62px}.bio{max-width:54%;font-size:16px}li,article{grid-template-columns:155px 1fr}}
+@media(max-width:680px){nav{height:60px;font-size:14px}nav div{gap:15px}.brand{font-size:16px;gap:7px}.brand:before{width:22px;height:22px}nav div a:last-child{display:none}.intro{padding:32px 0 150px}.person{gap:18px}.person img{width:94px;height:94px;outline-offset:3px}h1{font-size:48px}em{font-size:12px}.affil{margin-top:22px;font-size:15px}.bio{max-width:none}.actions{gap:16px;font-size:14px;margin-top:18px}.bar{margin-top:28px}h2{font-size:32px}li,article{display:block}time,aside{display:block;margin-bottom:6px}li+li time:after{display:none}li{padding:8px 0}.filters{gap:6px 16px}.filters button{font-size:14px}h3{font-size:18px}article{padding:20px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.person em{display:block;max-width:340px;font:italic 19px/1.35 Georgia,serif;text-wrap:balance;margin-bottom:6px}.bio+.bio{margin-top:12px}.bio strong{color:#192340}.person img{display:block}
+@media(max-width:960px){.person em{max-width:245px;font-size:16px}}
+@media(max-width:680px){.person em{font-size:15px}.person h1{font-size:42px}}
+@media(max-width:370px){.person h1{font-size:34px}}
+</style></head><body id="top">
+<nav><a class="brand" href="#top">Ye Wang</a><div><a href="#news">News</a><a href="#papers">Publications</a><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Scholar ↗</a></div></nav>
+<header><canvas aria-hidden="true"></canvas>
+<div class="intro"><div class="person"><a href="https://github.com/WangYates"><img src="avatar.jpg" alt="WangYates on GitHub"></a>
+<div><em>See beyond the visible. Seek beyond the known.</em><h1>Ye Wang<span>.</span></h1></div></div>
+<p class="affil">West China Hospital, Sichuan University</p>
+<p class="bio"><strong>How can machines see beyond the obvious?</strong> My research addresses this question by uncovering subtle visual cues, reasoning about 3D spatial structures, and translating visual and spatial understanding into reliable clinical decisions.</p><p class="bio">I aim to develop generalizable intelligent systems that connect visual perception and spatial reasoning with AI-driven biological spatiotemporal precision radiotherapy.</p>
+<div class="actions"><a class="primary" href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Google Scholar ↗</a><a href="https://github.com/WangYates">GitHub ↗</a></div></div>
+<button id="pause" title="Pause animation" aria-label="Pause animation">Ⅱ</button></header>
+<main><div class="bar" id="news"><h2>News</h2><button id="more" aria-expanded="false">Show all 7 ↓</button></div>
+<ul><li><time>AAAI 2027</time><div><a href="https://github.com/WangYates/CamoInC">CamoInC</a> accepted at AAAI 2027. Our training-free inference code is available.</div></li><li><time>NeurIPS 2026</time><div><a href="https://neurips.cc/virtual/2026/poster/155343">RelGS</a> accepted at NeurIPS 2026 for open-vocabulary 3D scene understanding.</div></li><li><time>TMM 2026</time><div><a href="https://doi.org/10.1109/TMM.2026.3755571">MGCNet</a> accepted by IEEE Transactions on Multimedia.</div></li><li><time>ICME 2026</time><div><a href="https://ieeexplore.ieee.org/document/11790405">EviRCOD</a> is available on IEEE Xplore, with code for referring camouflaged object detection.</div></li><li><time>ICMR 2026</time><div><a href="https://doi.org/10.1145/3805622.3810747">Our work on detail-aware detection</a> appeared at ACM ICMR 2026.</div></li><li><time>ICASSP 2026</time><div><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">DDCM</a> was presented at IEEE ICASSP 2026.</div></li><li><time>PRICAI 2025</time><div><a href="https://doi.org/10.1007/978-981-95-7084-3_12">Our work on diabetic retinopathy grading</a> appeared in the PRICAI 2025 proceedings.</div></li></ul>
+<div class="bar" id="papers"><h2>Publications</h2><div class="filters"><button aria-pressed="true">All (7)</button><button>Camouflage</button><button>3D vision</button><button>Medical imaging</button><button>With code</button></div></div>
+<article data-topic="Camouflage" data-code="true"><aside>AAAI 2027</aside><div><h3><a href="https://github.com/WangYates/CamoInC">CamoInC: Reference-Conditioned Training-Free Visual In-Context Camouflaged Object Detection via Foreground-Environment Contrast</a></h3><p><b>Ye Wang</b>, Bohan Guo, Haoyu Liu, Hiu Ching Hung, Bangqing Hua, Kai Huang, Honglin Shang, Xu Luo</p><footer><a href="https://github.com/WangYates/CamoInC">Code ↗</a></footer></div></article><article data-topic="3D vision" data-code="false"><aside>NeurIPS 2026</aside><div><h3><a href="https://neurips.cc/virtual/2026/poster/155343">RelGS: Relation-Aware Gaussian Splatting for Open-Vocabulary 3D Scene Understanding</a></h3><p>Kai Zhao, Dai Shi, Yixin Chen, <b>Ye Wang</b>, Oula Ghannoum, Yi Guo</p><footer><a href="https://neurips.cc/virtual/2026/poster/155343">Poster ↗</a><a href="https://openreview.net/forum?id=6Jo2q08Opd">OpenReview ↗</a></footer></div></article><article data-topic="Camouflage" data-code="true"><aside>IEEE TMM 2026</aside><div><h3><a href="https://doi.org/10.1109/TMM.2026.3755571">MGCNet: Multi-Granularity Collaborative Learning for Detail-Preserving Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Sumin Shen, Yanteng Zhang, Yueyuan Zheng, Yuxiang Wei, Xin Liu, Jagath C. Rajapakse</p><footer><a href="https://doi.org/10.1109/TMM.2026.3755571">Paper ↗</a><a href="https://github.com/WangYates/MGCNet">Code ↗</a></footer></div></article><article data-topic="Camouflage" data-code="false"><aside>ACM ICMR 2026</aside><div><h3><a href="https://doi.org/10.1145/3805622.3810747">Detail-Aware Camouflaged Object Detection via Multi-Granularity Collaborative Learning</a></h3><p><b>Ye Wang</b>, Kai Huang, Kai Zhao, Sumin Shen</p><footer><a href="https://doi.org/10.1145/3805622.3810747">Paper ↗</a></footer></div></article><article data-topic="Camouflage" data-code="false"><aside>IEEE ICASSP 2026</aside><div><h3><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">DDCM: Dual-Domain Collaborative Modeling with Boundary-to-Structure Refinement for Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Kai Huang, Sumin Shen, Xu Luo</p><footer><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">Paper ↗</a></footer></div></article><article data-topic="Camouflage" data-code="true"><aside>IEEE ICME 2026</aside><div><h3><a href="https://ieeexplore.ieee.org/document/11790405">EviRCOD: Evidence-Guided Probabilistic Decoding for Referring Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Kai Huang, Sumin Shen, Chenyang Ma</p><footer><a href="https://ieeexplore.ieee.org/document/11790405">IEEE Xplore ↗</a><a href="https://github.com/blueecoffee/EviRCOD">Code ↗</a></footer></div></article><article data-topic="Medical imaging" data-code="false"><aside>PRICAI 2025</aside><div><h3><a href="https://doi.org/10.1007/978-981-95-7084-3_12">A Dual-Domain Perception and Fuzzy Learning Enhanced Framework for Diabetic Retinopathy Grading</a></h3><p><b>Ye Wang</b>, Sumin Shen, Nanwei Tong</p><footer><a href="https://doi.org/10.1007/978-981-95-7084-3_12">Paper ↗</a></footer></div></article>
+<div class="end"><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Full list on Google Scholar ↗</a><a href="#top">Top ↑</a></div></main>
+<script src="focus.js"></script></body></html>
