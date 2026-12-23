@@ -16,6 +16,31 @@ function filter(button) {
 buttons.forEach(b => b.onclick = () => filter(b))
 filter(buttons[0])
 
+function addPaperExcerpt(post, lines) {
+  const { title, html, credit } = post.excerpt
+  const index = post.text.findIndex(line => line.includes(title))
+  const url = post.sources.find(([name]) => name.includes(title))[1]
+  const figure = document.createElement('figure')
+  figure.className = 'excerpt'
+  figure.lang = 'en'
+  figure.innerHTML = `<blockquote cite="${url}">${html}</blockquote><figcaption></figcaption>`
+  figure.querySelector('figcaption').textContent = credit
+  const continuation = document.createElement('p')
+  lines[index].after(figure, continuation)
+  const link = document.createElement('a')
+  link.href = url
+  link.lang = 'en'
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
+  link.appendChild(document.createElement('cite')).textContent = title
+  return (paragraphs, english) => {
+    const [before, after] = paragraphs[index].split(title)
+    const end = after.indexOf(english ? '. ' : '。') + 1
+    lines[index].replaceChildren(before, link, after.slice(0, end))
+    continuation.textContent = after.slice(end).trimStart()
+  }
+}
+
 function readEssay(post) {
   reader.innerHTML = `<div class="reading-bar"><a class="back" href="#archive">← Essays</a>
     <div class="languages" role="group" aria-label="Language">
@@ -30,6 +55,7 @@ function readEssay(post) {
   const image = scene.querySelector('img')
   const prose = reader.querySelector('.prose')
   const lines = post.text.map(() => prose.appendChild(document.createElement('p')))
+  const updateExcerpt = post.excerpt && addPaperExcerpt(post, lines)
   let uphill
   if (post === farewell) {
     uphill = new Image()
@@ -64,6 +90,7 @@ function readEssay(post) {
     if (post.sources) reader.querySelector('.sources h2').textContent = english ? 'Reading notes' : '文中提及'
     const paragraphs = english ? post.translation : post.text
     lines.forEach((p,i) => { p.textContent = paragraphs[i] })
+    updateExcerpt?.(paragraphs, english)
     if (anchor && window.scrollY > 150) window.scrollBy(0,anchor.getBoundingClientRect().top - offset)
   }
   languageButtons.forEach((b,i) => b.onclick = () => translate(!!i))

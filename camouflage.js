@@ -16,16 +16,17 @@ const camouflage = {
     [
       "CamoInC · AAAI 2027",
       "https://github.com/WangYates/CamoInC"
-    ],
-    [
-      "O’Hanlon, Holwell & Herberstein · Pollinator Deception in the Orchid Mantis",
-      "https://sciences.ucf.edu/biology/d4lab/wp-content/uploads/sites/23/2017/02/OHanlon_etal2014.pdf"
     ]
   ],
+  "excerpt": {
+    "title": "Detail-Aware Camouflaged Object Detection via Multi-Granularity Collaborative Learning",
+    "html": "Camouflage in nature, perfected through eons of evolution, exemplifies a fundamental challenge for visual perception: breaking the perceptual continuity between an object and its surroundings. This biological arms race operates through two distinct yet convergent strategies. The first, aggressive mimicry, is exemplified by the orchid mantis (<i>Hymenopus coronatus</i>), which exploits the innate preferences of pollinators through its petal-like morphology and coloration, effectively becoming a lethal lure. In contrast, protective concealment is seen in prey species such as the leaf-tailed gecko (<i>Uroplatus</i> spp.), whose body closely replicates the texture, color, and fractal outlines of tree bark, causing its visual boundaries to dissolve into the environment. Despite their differing objectives, both strategies converge on a common outcome: the deliberate suppression of perceptual cues that distinguish foreground from background. This biological phenomenon directly inspires the computer vision task of Camouflaged Object Detection (COD), which aims to identify and segment objects that are visually embedded in their surroundings.",
+    "credit": "Ye Wang, Kai Huang, Kai Zhao & Sumin Shen · ICMR 2026 · §1"
+  },
   "text": [
     "假如一只蜂径直飞向一只兰花螳螂，我们该说，它看见了，还是没看见？",
     "我喜欢这个问题，因为无论怎么回答，都像是漏掉了一半。蜂看见了值得飞过去的东西。至于那朵花会不会伸手，已是另一回事。",
-    "我们在 ICMR 论文的开头，把兰花螳螂和叶尾守宫写在了一起。前者凭借花瓣般的形态和颜色，能招来访花的昆虫；后者伏在树干上，体侧的轮廓几乎接进了树皮的裂纹里。一个靠吸引目光，一个靠逃过目光。写到论文里，它们都叫伪装。",
+    "在《Detail-Aware Camouflaged Object Detection via Multi-Granularity Collaborative Learning》（ICMR 2026）的开篇，把兰花螳螂和叶尾守宫写在了一起。前者凭借花瓣般的形态和颜色，能招来访花的昆虫；后者伏在树干上，体侧的轮廓几乎接进了树皮的裂纹里。一个靠吸引目光，一个靠逃过目光。写到论文里，它们都叫伪装。",
     "可一旦交给计算机，两个故事就被压成了同一种作业：给你一张照片，请把属于目标的像素涂白，其余涂黑。",
     "我很喜欢这张黑白图的干净，也有点警惕它的干净。它告诉我，标注者最后把线画在了哪里，却没有留下落笔前的那一刻：沿着一条细纹走到岔口，往左，是守宫的一根脚趾；往右，是树皮上一道很深的沟。偏偏右边那条线更清楚。",
     "把边缘增强一些，右边那条沟也会跟着变深。",
@@ -43,7 +44,7 @@ const camouflage = {
   "translation": [
     "If a bee flies straight towards an orchid mantis, has it seen the mantis or missed it?",
     "I like this question because either answer leaves half the story out. The bee has seen something worth flying towards. Whether the flower can reach out and grab it is another matter.",
-    "We opened our ICMR paper with an orchid mantis and a leaf-tailed gecko. The petal-like shapes and colours of the first can draw visiting insects close. The second settles against a trunk until the edge of its flank seems to run straight into a fissure in the bark. One draws the eye. The other slips past it. In the paper we call both camouflage.",
+    "We opened our paper Detail-Aware Camouflaged Object Detection via Multi-Granularity Collaborative Learning (ICMR 2026) with an orchid mantis and a leaf-tailed gecko. The petal-like shapes and colours of the first can draw visiting insects close. The second settles against a trunk until the edge of its flank seems to run straight into a fissure in the bark. One draws the eye. The other slips past it. In the paper we call both camouflage.",
     "Give these two stories to a computer and they become the same assignment. Here is a photograph. Colour every pixel that belongs to the subject white. Leave the rest black.",
     "I love the clean simplicity of that black-and-white mask. I distrust it a little, too. It tells me where the annotator finally drew the line. It keeps no record of the instant before the pen came down, when a fine line forked. To the left, a toe. To the right, a deep groove in the bark. And the line on the right was so much clearer.",
     "Sharpen the edges and the groove gets sharper too.",

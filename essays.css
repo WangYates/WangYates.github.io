@@ -43,6 +43,14 @@ footer a,.back{color:var(--accent);font-weight:600}
 #reader canvas{display:block}
 .prose{font-size:21px;line-height:1.8;color:#30354a}
 .prose p+p{margin-top:1.2em}
+.prose .excerpt{margin:1.35em 0 1.45em;padding:0 0 0 23px;border-left:3px solid #b2ade6;text-align:left;color:#44465e}
+.excerpt blockquote{margin:0;font:18px/1.7 Georgia,"Times New Roman",serif}
+.excerpt figcaption{font:14px/1.55 "Segoe UI",Arial,sans-serif;color:#60627b;margin-top:14px}
+.prose a{color:#4e409c}
+.prose a:hover{text-decoration:underline;text-underline-offset:3px}
+.prose cite{font:italic 1em/1.45 Georgia,"Times New Roman",serif}
+.prose p:has(cite){text-align:left}
+@media(max-width:680px){.prose .excerpt{padding-left:15px;margin-block:1.25em}.excerpt blockquote{font-size:17px;line-height:1.65}}
 .next{display:block;border-top:1px solid var(--edge);margin-top:40px;padding:24px 0 0;color:var(--accent);font-weight:600}
 @media(max-width:900px){
   .story{grid-template-columns:135px minmax(0,1fr) 102px 20px;gap:14px}
