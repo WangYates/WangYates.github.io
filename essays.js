@@ -1,0 +1,85 @@
+const essays = [camouflage, rain, farewell]
+const list = document.querySelector('#stories')
+const reader = document.querySelector('#reader')
+const archive = document.querySelector('#archive')
+const buttons = [...document.querySelectorAll('.topics button')]
+
+function filter(button) {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button))
+  list.innerHTML = essays.filter(e => button === buttons[0] || button.textContent === e.topic)
+    .map(e => `<a class="story" href="#${e.id}">
+      <div class="meta"><span class="topic" data-topic="${e.topic}">${e.topic}</span><span>中文 / EN</span></div>
+      <div class="copy" lang="zh-CN"><h2>${e.title}</h2><p>${e.summary}</p></div>
+      <img class="cover" src="${e.id}.png" alt=""><span class="arrow" aria-hidden="true">→</span>
+    </a>`).join('')
+}
+buttons.forEach(b => b.onclick = () => filter(b))
+filter(buttons[0])
+
+function readEssay(post) {
+  reader.innerHTML = `<div class="reading-bar"><a class="back" href="#archive">← Essays</a>
+    <div class="languages" role="group" aria-label="Language">
+      <button lang="zh-CN" aria-pressed="true">中文</button><button aria-pressed="false">English</button>
+    </div></div>
+    <div class="byline"><span class="topic" data-topic="${post.topic}">${post.topic}</span><span>Ye Wang</span></div>
+    <h1></h1><p class="subtitle"></p>
+    <div class="cover scene"><img src="${post.id}.png" alt=""></div>
+    <div class="prose"></div>
+    <a class="next" href="#archive">← Essays</a>`
+  const scene = reader.querySelector('.scene')
+  const image = scene.querySelector('img')
+  const prose = reader.querySelector('.prose')
+  const lines = post.text.map(() => prose.appendChild(document.createElement('p')))
+  let uphill
+  if (post === farewell) {
+    uphill = new Image()
+    uphill.src = 'farewell-uphill.png'
+    uphill.className = 'cover uphill'
+    const mirror = post.text.findIndex(line => line.endsWith('最后消失在后视镜里。'))
+    lines[mirror]?.after(uphill)
+    prose.insertAdjacentHTML('afterend','<canvas class="apple" width="496" height="360" aria-hidden="true"></canvas>')
+    drawApple(reader.querySelector('.apple'))
+  }
+  const weather = post === rain ? addRain(scene) : null
+  if (post.sources) {
+    prose.insertAdjacentHTML('afterend', '<aside class="sources"><h2></h2>' +
+      post.sources.map(([name,url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`).join('') + '</aside>')
+  }
+  const languageButtons = [...reader.querySelectorAll('.languages button')]
+  function translate(english) {
+    const anchor = [...prose.children].find(p => p.getBoundingClientRect().bottom > 64)
+    const offset = anchor?.getBoundingClientRect().top
+    const title = reader.querySelector('h1')
+    const sub = reader.querySelector('.subtitle')
+    title.lang = prose.lang = scene.lang = english ? 'en' : 'zh-CN'
+    sub.lang = english ? 'zh-CN' : 'en'
+    title.textContent = english ? post.subtitle : post.title
+    sub.textContent = english ? post.title : post.subtitle
+    document.title = title.textContent + ' · Ye Wang'
+    languageButtons.forEach((b,i) => b.setAttribute('aria-pressed', !!i === english))
+    if (uphill) uphill.alt = english ? 'Fourth Aunt walks uphill alone, one hand on the brick wall of the old tobacco station.' :
+      '四姨妈背对着我，一手扶着旧烟站的砖墙，独自沿石板路往坡上走。'
+    image.alt = post.alt?.[Number(english)] || ''
+    weather?.(english)
+    if (post.sources) reader.querySelector('.sources h2').textContent = english ? 'Reading notes' : '文中提及'
+    const paragraphs = english ? post.translation : post.text
+    lines.forEach((p,i) => { p.textContent = paragraphs[i] })
+    if (anchor && window.scrollY > 150) window.scrollBy(0,anchor.getBoundingClientRect().top - offset)
+  }
+  languageButtons.forEach((b,i) => b.onclick = () => translate(!!i))
+  translate(false)
+}
+
+function navigate() {
+  const post = essays.find(e => e.id === location.hash.slice(1))
+  archive.hidden = !!post
+  reader.hidden = !post
+  if (post) readEssay(post)
+  else {
+    reader.replaceChildren()
+    document.title = 'Essays · Ye Wang'
+  }
+  window.scrollTo(0, 0)
+}
+addEventListener('hashchange', navigate)
+navigate()
