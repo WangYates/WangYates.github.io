@@ -48,8 +48,10 @@ article aside .presentation{display:inline-block;font:600 11px/1.4 "Segoe UI",Ar
 article aside .oral{color:#875800;background:#fff5dc;border-color:#ead49c}
 article aside .spotlight{color:#5040bb;background:#f0edff;border-color:#d8d0ff}
 article aside .poster{color:#596176;background:#f2f3f7;border-color:#dce0e9}
-</style></head><body id="top">
-<nav><a class="brand" href="#top">Ditto</a><div><a href="#news">News</a><a href="#papers">Publications</a><a href="essays.html">Essays</a><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Scholar ↗</a></div></nav>
+</style>
+<link rel="stylesheet" href="across.css">
+</head><body id="top">
+<nav><a class="brand" href="#top">Ditto</a><div><a href="#news">News</a><a href="#papers">Publications</a><a href="essays.html">Essays</a><a class="to-atlas" href="#atlas">Atlas</a><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Scholar ↗</a></div></nav>
 <header><canvas aria-hidden="true"></canvas>
 <div class="intro"><div class="person"><a href="https://github.com/WangYates"><img src="avatar.jpg" alt="WangYates on GitHub"></a>
 <div><em>See beyond the visible. Seek beyond the known.</em><h1>Ye Wang<span>.</span></h1></div></div>
@@ -61,5 +63,54 @@ article aside .poster{color:#596176;background:#f2f3f7;border-color:#dce0e9}
 <ul><li><time>AAAI 2027</time><div><a href="https://github.com/WangYates/CamoInC">CamoInC</a> accepted at AAAI 2027. Our training-free inference code is available.</div></li><li><time>NeurIPS 2026</time><div><a href="https://neurips.cc/virtual/2026/poster/155343">RelGS</a> accepted at NeurIPS 2026 for open-vocabulary 3D scene understanding.</div></li><li><time>TMM 2026</time><div><a href="https://doi.org/10.1109/TMM.2026.3755571">MGCNet</a> accepted by IEEE Transactions on Multimedia.</div></li><li><time>ICME 2026</time><div><a href="https://ieeexplore.ieee.org/document/11790405">EviRCOD</a> is available on IEEE Xplore, with code for referring camouflaged object detection.</div></li><li><time>ICMR 2026</time><div><a href="https://doi.org/10.1145/3805622.3810747">Our work on detail-aware detection</a> appeared at ACM ICMR 2026.</div></li><li><time>ICASSP 2026</time><div><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">DDCM</a> was presented at IEEE ICASSP 2026.</div></li><li><time>PRICAI 2025</time><div><a href="https://doi.org/10.1007/978-981-95-7084-3_12">Our work on diabetic retinopathy grading</a> appeared in the PRICAI 2025 proceedings.</div></li></ul>
 <div class="bar" id="papers"><h2>Publications</h2><div class="filters"><button aria-pressed="true">All (7)</button><button>Camouflage</button><button>3D vision</button><button>Medical imaging</button><button>With code</button></div></div>
 <article data-topic="Camouflage" data-code="true"><aside>AAAI 2027<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Montreal, Canada</span><span class="presentation oral">Oral</span></aside><div><h3><a href="https://github.com/WangYates/CamoInC">CamoInC: Reference-Conditioned Training-Free Visual In-Context Camouflaged Object Detection via Foreground-Environment Contrast</a></h3><p><b>Ye Wang</b>, Bohan Guo, Haoyu Liu, Hiu Ching Hung, Bangqing Hua, Kai Huang, Honglin Shang, Xu Luo</p><footer><a href="https://github.com/WangYates/CamoInC">Code ↗</a></footer></div></article><article data-topic="3D vision" data-code="false"><aside>NeurIPS 2026<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Melbourne, Australia</span><span class="presentation poster">Poster</span></aside><div><h3><a href="https://neurips.cc/virtual/2026/poster/155343">RelGS: Relation-Aware Gaussian Splatting for Open-Vocabulary 3D Scene Understanding</a></h3><p>Kai Zhao, Dai Shi, Yixin Chen, <b>Ye Wang</b>, Oula Ghannoum, Yi Guo</p><footer><a href="https://neurips.cc/virtual/2026/poster/155343">Poster ↗</a><a href="https://openreview.net/forum?id=6Jo2q08Opd">OpenReview ↗</a></footer></div></article><article data-topic="Camouflage" data-code="true"><aside>IEEE TMM 2026</aside><div><h3><a href="https://doi.org/10.1109/TMM.2026.3755571">MGCNet: Multi-Granularity Collaborative Learning for Detail-Preserving Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Sumin Shen, Yanteng Zhang, Yueyuan Zheng, Yuxiang Wei, Xin Liu, Jagath C. Rajapakse</p><footer><a href="https://doi.org/10.1109/TMM.2026.3755571">Paper ↗</a><a href="https://github.com/WangYates/MGCNet">Code ↗</a></footer></div></article><article data-topic="Camouflage" data-code="false"><aside>ACM ICMR 2026<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Amsterdam, Netherlands</span><span class="presentation oral">Oral</span></aside><div><h3><a href="https://doi.org/10.1145/3805622.3810747">Detail-Aware Camouflaged Object Detection via Multi-Granularity Collaborative Learning</a></h3><p><b>Ye Wang</b>, Kai Huang, Kai Zhao, Sumin Shen</p><footer><a href="https://doi.org/10.1145/3805622.3810747">Paper ↗</a></footer></div></article><article data-topic="Camouflage" data-code="false"><aside>IEEE ICASSP 2026<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Barcelona, Spain</span><span class="presentation poster">Poster</span></aside><div><h3><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">DDCM: Dual-Domain Collaborative Modeling with Boundary-to-Structure Refinement for Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Kai Huang, Sumin Shen, Xu Luo</p><footer><a href="https://www.cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=6723&bare=1">Paper ↗</a></footer></div></article><article data-topic="Camouflage" data-code="true"><aside>IEEE ICME 2026<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Bangkok, Thailand</span><span class="presentation spotlight">Spotlight</span></aside><div><h3><a href="https://ieeexplore.ieee.org/document/11790405">EviRCOD: Evidence-Guided Probabilistic Decoding for Referring Camouflaged Object Detection</a></h3><p><b>Ye Wang</b>, Kai Huang, Sumin Shen, Chenyang Ma</p><footer><a href="https://ieeexplore.ieee.org/document/11790405">IEEE Xplore ↗</a><a href="https://github.com/blueecoffee/EviRCOD">Code ↗</a></footer></div></article><article data-topic="Medical imaging" data-code="false"><aside>PRICAI 2025<span class="venue-location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Wellington, New Zealand</span><span class="presentation oral">Oral</span></aside><div><h3><a href="https://doi.org/10.1007/978-981-95-7084-3_12">A Dual-Domain Perception and Fuzzy Learning Enhanced Framework for Diabetic Retinopathy Grading</a></h3><p><b>Ye Wang</b>, Sumin Shen, Nanwei Tong</p><footer><a href="https://doi.org/10.1007/978-981-95-7084-3_12">Paper ↗</a></footer></div></article>
-<div class="end"><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Full list on Google Scholar ↗</a><a href="#top">Top ↑</a></div></main>
-<script src="focus.js"></script></body></html>
+<div class="end"><a href="https://scholar.google.com/citations?user=_nCWl5MAAAAJ&hl=zh-CN">Full list on Google Scholar ↗</a></div>
+<section class="selection" aria-labelledby="selected-label">
+  <div class="bar"><h2 id="selected-label">Selected Essays</h2><a href="essays.html">All essays ↗</a></div>
+  <div class="picks">
+    <a href="essays.html#bird"><span class="pick-bird"><img loading="lazy" src="cover.png" alt=""></span><span class="label">Research Notes</span>
+      <h3>From a Bird to a Minus Sign</h3><p lang="zh-CN">从一只鸟到一个减号</p></a>
+    <a href="essays.html#rain"><img loading="lazy" src="rain.png" alt=""><span class="label">Perspectives</span>
+      <h3>Could You Stop the Rain for a Moment?</h3><p lang="zh-CN">请把这场雨停一下</p></a>
+    <a href="essays.html#farewell"><img loading="lazy" src="farewell.png" alt=""><span class="label">Reflections</span>
+      <h3>I Couldn’t Bring Myself to Look Back</h3><p lang="zh-CN">我不敢回头</p></a>
+  </div>
+</section>
+<section id="atlas" aria-labelledby="atlas-title">
+  <div class="atlas-head">
+    <div><h2 id="atlas-title">Across the World</h2><p>Where my research goes, and where it is read.</p></div>
+    <div class="atlas-switch" role="group" aria-label="Map view">
+      <button aria-pressed="true" data-view="venues">Research Footprints</button>
+      <button aria-pressed="false" data-view="views">Global Readership</button>
+    </div>
+  </div>
+  <div class="map-area">
+    <svg class="world" viewBox="0 0 1080 470" aria-label="Conference venues" role="group"></svg>
+    <div class="pin-layer"></div>
+    <div class="map-caption">Chengdu · Sichuan University</div>
+    <div class="view-tip" hidden></div>
+    <div class="view-key" hidden><span>Sample views</span><span>1</span><span class="swatches"></span><span>2,000+</span></div>
+  </div>
+  <div class="map-detail">
+    <div class="place" aria-live="polite"></div>
+    <div class="map-controls">
+      <button class="go-prev" type="button"></button>
+      <select class="destination" aria-label="Conference venue"></select>
+      <button class="go-next" type="button"></button>
+    </div>
+  </div>
+  <div class="figures"><div class="stats-label">Site visits <small id="stats-source">Sample data</small></div>
+    <dl><div><dt>Total views</dt><dd id="all-views"></dd></div>
+      <div><dt>Countries &amp; regions</dt><dd id="reach"></dd></div>
+      <div><dt>Essay views</dt><dd id="essay-views"></dd></div></dl>
+  </div>
+  <p class="source-note" hidden></p>
+</section>
+<div class="end colophon"><span>© Ye Wang</span><a href="#top">Top ↑</a></div>
+</main>
+<script src="focus.js"></script>
+<script src="icons.js"></script>
+<script src="sample.js"></script>
+<script src="readership.js"></script>
+<script src="geography.js"></script>
+<script src="atlas.js"></script>
+</body></html>

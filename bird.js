@@ -217,6 +217,7 @@ function readBird(reader, english) {
     <dialog class="art-view"><div class="art-content"></div><form method="dialog"><button></button></form></dialog>
     <div class="bird-end"><a href="#archive">← Essays</a>
       <a class="bird-pdf" target="_blank" rel="noopener"></a></div>`
+  const discussion = mountDiscussion(reader, bird)
   const body = reader.querySelector('.bird-body')
   const controls = [...reader.querySelectorAll('.languages button')]
   const select = reader.querySelector('select')
@@ -233,7 +234,8 @@ function readBird(reader, english) {
   let active = null
 
   function updatePosition() {
-    const progress = Math.min(1,Math.max(0, window.scrollY / Math.max(1,document.documentElement.scrollHeight - window.innerHeight)))
+    const end = body.getBoundingClientRect().bottom + window.scrollY
+    const progress = Math.min(1,Math.max(0, window.scrollY / Math.max(1,end - window.innerHeight)))
     meter.style.transform = 'scaleX(' + progress + ')'
     percent.textContent = Math.round(progress * 100) + '%'
     const current = headings.findLastIndex(h => h.getBoundingClientRect().top <= 125)
@@ -302,6 +304,7 @@ function readBird(reader, english) {
     opening.innerHTML = intro.map(render).join('')
     reader.querySelector('.heading-copy #b3')?.remove()
     reader.querySelector('.heading-copy').append(opening.querySelector('#b3'))
+    discussion(english)
     const explanation = document.createElement('div')
     explanation.className = 'explanation'
     explanation.append(opening.querySelector('#b7'),opening.querySelector('#b8'))

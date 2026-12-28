@@ -1,0 +1,35 @@
+name: Refresh public readership
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/readership.yml'
+      - '.github/readership.mjs'
+  discussion_comment:
+    types: [created, deleted]
+permissions:
+  contents: write
+  discussions: read
+concurrency:
+  group: public-readership
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+          sparse-checkout-cone-mode: false
+      - name: Update aggregate counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node .github/readership.mjs

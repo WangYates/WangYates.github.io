@@ -8,7 +8,8 @@ function filter(button) {
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button))
   list.innerHTML = essays.filter(e => button === buttons[0] || button.textContent === e.topic)
     .map(e => `<a class="story" href="#${e.id}">
-      <div class="meta"><span class="topic" data-topic="${e.topic}">${e.topic}</span><span>中文 / EN</span></div>
+      <div class="meta"><span class="topic" data-topic="${e.topic}">${e.topic}</span><span>中文 / EN</span>
+        <span class="sample-views">${glyph('Eye',14)}<span data-views="${e.id}">${readership.viewText(e.id)}</span></span></div>
       <div class="copy" lang="zh-CN"><h2>${e.title}</h2><p>${e.summary}</p></div>
       <img class="cover" src="${e.cover || e.id}.png" alt=""><span class="arrow" aria-hidden="true">→</span>
     </a>`).join('')
@@ -51,6 +52,7 @@ function readEssay(post) {
     <div class="cover scene"><img src="${post.id}.png" alt=""></div>
     <div class="prose"></div>
     <a class="next" href="#archive">← Essays</a>`
+  const discussion = mountDiscussion(reader, post)
   const scene = reader.querySelector('.scene')
   const image = scene.querySelector('img')
   const prose = reader.querySelector('.prose')
@@ -91,6 +93,7 @@ function readEssay(post) {
     const paragraphs = english ? post.translation : post.text
     lines.forEach((p,i) => { p.textContent = paragraphs[i] })
     updateExcerpt?.(paragraphs, english)
+    discussion(english)
     if (anchor && window.scrollY > 150) window.scrollBy(0,anchor.getBoundingClientRect().top - offset)
   }
   languageButtons.forEach((b,i) => b.onclick = () => translate(!!i))
@@ -103,6 +106,7 @@ function navigate() {
   stopReading = null
   const englishBird = location.hash === '#bird-en'
   const post = englishBird ? bird : essays.find(e => e.id === location.hash.slice(1))
+  readership.visit(post ? '/essays/'+post.id : '/essays.html')
   archive.hidden = !!post
   reader.hidden = !post
   reader.classList.toggle('bird', post === bird)
