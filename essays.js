@@ -1,4 +1,4 @@
-const essays = [camouflage, rain, farewell]
+const essays = [bird, camouflage, rain, farewell]
 const list = document.querySelector('#stories')
 const reader = document.querySelector('#reader')
 const archive = document.querySelector('#archive')
@@ -10,7 +10,7 @@ function filter(button) {
     .map(e => `<a class="story" href="#${e.id}">
       <div class="meta"><span class="topic" data-topic="${e.topic}">${e.topic}</span><span>中文 / EN</span></div>
       <div class="copy" lang="zh-CN"><h2>${e.title}</h2><p>${e.summary}</p></div>
-      <img class="cover" src="${e.id}.png" alt=""><span class="arrow" aria-hidden="true">→</span>
+      <img class="cover" src="${e.cover || e.id}.png" alt=""><span class="arrow" aria-hidden="true">→</span>
     </a>`).join('')
 }
 buttons.forEach(b => b.onclick = () => filter(b))
@@ -97,11 +97,17 @@ function readEssay(post) {
   translate(false)
 }
 
+let stopReading
 function navigate() {
-  const post = essays.find(e => e.id === location.hash.slice(1))
+  stopReading?.()
+  stopReading = null
+  const englishBird = location.hash === '#bird-en'
+  const post = englishBird ? bird : essays.find(e => e.id === location.hash.slice(1))
   archive.hidden = !!post
   reader.hidden = !post
-  if (post) readEssay(post)
+  reader.classList.toggle('bird', post === bird)
+  if (post === bird) stopReading = readBird(reader, englishBird)
+  else if (post) readEssay(post)
   else {
     reader.replaceChildren()
     document.title = 'Essays · Ye Wang'
