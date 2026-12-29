@@ -85,7 +85,7 @@ function readEssay(post) {
     sub.textContent = english ? post.title : post.subtitle
     document.title = title.textContent + ' · Ye Wang'
     languageButtons.forEach((b,i) => b.setAttribute('aria-pressed', !!i === english))
-    if (uphill) uphill.alt = english ? 'Fourth Aunt walks uphill alone, one hand on the brick wall of the old tobacco station.' :
+    if (uphill) uphill.alt = english ? 'Fourth Aunt walks back up the hill alone, one hand on the brick wall of the old tobacco depot.' :
       '四姨妈背对着我，一手扶着旧烟站的砖墙，独自沿石板路往坡上走。'
     image.alt = post.alt?.[Number(english)] || ''
     weather?.(english)
