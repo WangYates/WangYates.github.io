@@ -107,6 +107,16 @@ footer a,.back{color:var(--accent);font-weight:600}
 }
 @media(max-width:380px){.story .cover{height:48px;grid-row:2}}
 .story[href="#farewell"] .cover{object-position:69% 50%}
+.story[href="#rice"] .cover{object-position:19% 48%}
+.memoir.rice .byline .topic{color:#486738}
+.memoir.rice h1{color:#253d30}
+#reader.rice .subtitle{margin-bottom:24px;color:#636841}
+.memoir.rice .prose p:nth-child(30){margin-top:2.35em}
+.rice-ear{display:block;width:126px;aspect-ratio:1.66;object-fit:contain;margin:28px auto 0}
+@media(max-width:680px){
+  .rice-ear{width:100px}
+  #reader.rice .subtitle{margin-bottom:17px}
+}
 .story[href="#rain"] .cover{object-position:30% 50%}
 .story[href="#camouflage"] .cover{object-position:29% 50%}
 .scene img{display:block;width:100%;height:100%;object-fit:contain}
